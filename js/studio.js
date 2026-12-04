@@ -40,7 +40,14 @@ function openInfo(key) {
   body.replaceChildren(element("small", group), title(name));
   if (photo) {
     const image = new Image();
-    image.src = "assets/foto/" + photo + "-small.webp";
+    const base = "assets/foto/" + photo;
+    image.srcset = [
+      base + "-small.webp 600w",
+      base + "-tablet.webp 960w",
+      base + ".webp " + (photo === "hydra-lips" ? "1104w" : "1448w")
+    ].join(", ");
+    image.sizes = "(max-width: 640px) 85vw, 540px";
+    image.src = base + ".png";
     image.alt = name;
     body.append(image);
   }
@@ -81,7 +88,7 @@ function openArchive(initialYear) {
   body.replaceChildren(
     element("small", "Roberta Renda"),
     title("Il percorso"),
-    element("p", "Ogni trattamento comincia dall’ascolto. Studio proporzioni, forma e colore per valorizzare ciò che ti rende unica."),
+    element("p", "Ogni competenza nasce da un percorso. Qui trovi i corsi, gli approfondimenti e gli attestati che raccontano la mia formazione nel tempo."),
     year, topic, list
   );
   modal.showModal();

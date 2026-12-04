@@ -471,7 +471,8 @@ nav a:hover {
 .compare {
   position:relative;
   --split:50%;
-  height:clamp(300px,38vw,600px);
+  aspect-ratio:16/9;
+  height:auto;
   overflow:hidden;
   border-radius:12px;
   touch-action:pan-y;
@@ -792,7 +793,7 @@ dialog::backdrop {
 
 #modal-body img {
   width:100%;
-  aspect-ratio:2.3;
+  aspect-ratio:4/3;
   object-fit:cover;
   border-radius:8px;
 }
@@ -1066,4 +1067,29 @@ dialog::backdrop {
   border-top: 1.6px solid currentColor;
   transform-origin: right center;
   transform: rotate(-45deg);
+}
+
+.fascia img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.timeline > div {
+  grid-column: 1 / -1;
+}
+
+.timeline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#formazione details {
+  margin-top: 1.5rem;
+  border-color: var(--pink);
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
 }

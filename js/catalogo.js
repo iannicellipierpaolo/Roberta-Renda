@@ -1,32 +1,32 @@
 const catalogo = {
   "sopracciglia-pmu": [
     "Sopracciglia PMU",
-    "Forma e colore studiati sul tuo viso.",
-    "sopracciglia",
+    "Forma e colore studiati sulle proporzioni del tuo viso, per valorizzare il tuo sguardo.",
+    "sopracciglia-pmu",
     "Trattamenti"
   ],
   "labbra-pmu": [
     "Labbra PMU",
-    "Un progetto di forma e colore dedicato alle tue labbra.",
-    "labbra",
+    "Un progetto di forma e colore che parte dalle tue labbra e dal risultato che desideri.",
+    "labbra-pmu",
     "Trattamenti"
   ],
   "laminazione-ciglia": [
     "Laminazione ciglia",
-    "Uno sguardo valorizzato a partire dalle tue ciglia.",
-    "occhio-ciglia",
+    "Valorizza la curvatura delle tue ciglia naturali, per dare più apertura allo sguardo.",
+    "laminazione-ciglia",
     "Trattamenti"
   ],
   "styling-sopracciglia": [
     "Styling sopracciglia",
-    "Studiamo la forma delle sopracciglia in relazione al tuo viso.",
-    "sopracciglia",
+    "Studio della forma e cura dei peli naturali, per sopracciglia ordinate e in armonia con il viso.",
+    "styling-sopracciglia",
     "Trattamenti"
   ],
   "hydra-lips": [
     "Hydra Lips Color",
-    "Scopri il trattamento e chiedi quale percorso è adatto alle tue esigenze.",
-    "labbra",
+    "Un trattamento dedicato alle labbra, per un aspetto più luminoso e un tocco delicato di colore.",
+    "hydra-lips",
     "Trattamenti"
   ],
   "laminazione": [
@@ -54,9 +54,9 @@ const percorso = [
   ["2021", "Sopracciglia", "ProArtist", "BladeBrows e sfumatura manuale"],
   ["2024", "Ciglia", "Prestige Lash & Brow", "Extension ciglia base One to One"],
   ["2025", "PMU", "Napoli", "Masterclass PMU Day"],
-  ["Data da confermare", "Estetica", "Accademia delle Arti e Professioni", "Specializzazione estetista"],
-  ["Data da confermare", "Sicurezza", "M.T.S. · Milano", "Competenza operatore tatuaggio e piercing"],
-  ["Data da confermare", "Sopracciglia", "PhiBrows", "Attestato di partecipazione"],
-  ["Data da confermare", "Sopracciglia", "ProArtist", "Corso base Microblading"],
-  ["Data da confermare", "Sopracciglia", "Fashion Eyebrows Academy", "Masterclass"]
+  ["Altri percorsi formativi", "Estetica", "Accademia delle Arti e Professioni", "Specializzazione estetista"],
+  ["Altri percorsi formativi", "Sicurezza", "M.T.S. · Milano", "Competenza operatore tatuaggio e piercing"],
+  ["Altri percorsi formativi", "Sopracciglia", "PhiBrows", "Attestato di partecipazione"],
+  ["Altri percorsi formativi", "Sopracciglia", "ProArtist", "Corso base Microblading"],
+  ["Altri percorsi formativi", "Sopracciglia", "Fashion Eyebrows Academy", "Masterclass"]
 ];
