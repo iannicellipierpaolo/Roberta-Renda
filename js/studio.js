@@ -51,7 +51,10 @@ function openInfo(key) {
     image.alt = name;
     body.append(image);
   }
-  const action = element("button", photo ? "Richiedi una consulenza ↗" : "Richiedi il programma ↗", "btn");
+  const action = element("button", photo ? "Richiedi una consulenza" : "Richiedi il programma", "btn");
+  const arrow = element("span", "", "arrow-icon");
+  arrow.setAttribute("aria-hidden", "true");
+  action.append(arrow);
   action.disabled = true;
   body.append(element("p", description), action);
   modal.showModal();
@@ -100,36 +103,86 @@ all("[data-archive]").forEach(button => {
 const rail = select(".rail");
 const cards = all(".card", rail);
 const dots = select(".dots");
-let positions = [];
-let current = 0;
-function move(index) {
-  const next = (index + positions.length) % positions.length;
-  rail.scrollTo({left: positions[next], behavior: motion.matches ? "instant" : "smooth"});
+const count = cards.length;
+let step = 0;
+let active = 0;
+let pending = null;
+let settleTimer = 0;
+
+function copyCards() {
+  const group = document.createDocumentFragment();
+  for (const card of cards) {
+    const copy = card.cloneNode(true);
+    copy.tabIndex = -1;
+    copy.addEventListener("click", () => openInfo(copy.dataset.info));
+    group.append(copy);
+  }
+  return group;
 }
-function showPosition() {
-  current = positions.reduce((best, offset, index) => {
-    return Math.abs(offset - rail.scrollLeft) < Math.abs(positions[best] - rail.scrollLeft) ? index : best;
-  }, 0);
+
+rail.prepend(copyCards());
+rail.append(copyCards());
+
+function wrap(index) {
+  return ((index % count) + count) % count;
+}
+
+function highlight() {
+  active = wrap(Math.round(rail.scrollLeft / step));
   Array.from(dots.children).forEach((button, index) => {
-    button.setAttribute("aria-current", String(index === current));
+    button.setAttribute("aria-current", String(index === active));
   });
 }
+
+function settle() {
+  clearTimeout(settleTimer);
+  const position = Math.round(rail.scrollLeft / step);
+  const middle = count + wrap(position);
+  if (middle !== position) {
+    rail.scrollTo({left: middle * step, behavior: "instant"});
+  }
+  pending = null;
+  highlight();
+}
+
+function advance(distance) {
+  const current = pending ?? Math.round(rail.scrollLeft / step);
+  let target = current + distance;
+  if (target < 0 || target * step > rail.scrollWidth - rail.clientWidth + 1) {
+    const middle = count + wrap(current);
+    rail.scrollTo({left: middle * step, behavior: "instant"});
+    target = middle + distance;
+  }
+  pending = target;
+  rail.scrollTo({left: target * step, behavior: motion.matches ? "instant" : "smooth"});
+}
+
+cards.forEach((card, index) => {
+  const button = element("button", "");
+  button.setAttribute("aria-label", catalogo[card.dataset.info][0]);
+  button.addEventListener("click", () => {
+    const forward = wrap(index - wrap(pending ?? active));
+    advance(forward > count / 2 ? forward - count : forward);
+  });
+  dots.append(button);
+});
+
 function measure() {
-  const max = rail.scrollWidth - rail.clientWidth;
-  const start = cards[0].offsetLeft;
-  positions = Array.from(new Set(cards.map(card => Math.min(card.offsetLeft - start, max))));
-  dots.replaceChildren();
-  positions.forEach((offset, index) => {
-    const button = element("button", "");
-    button.setAttribute("aria-label", "Vista " + (index + 1) + " del catalogo");
-    button.addEventListener("click", () => move(index));
-    dots.append(button);
-  });
-  showPosition();
+  step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+  pending = null;
+  rail.scrollTo({left: (count + active) * step, behavior: "instant"});
+  highlight();
 }
-rail.addEventListener("scroll", showPosition, {passive: true});
-select(".prev").addEventListener("click", () => move(current - 1));
-select(".next").addEventListener("click", () => move(current + 1));
+
+rail.addEventListener("scroll", () => {
+  highlight();
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(settle, 160);
+}, {passive: true});
+
+rail.addEventListener("pointerdown", () => { pending = null; });
+select(".prev").addEventListener("click", () => advance(-1));
+select(".next").addEventListener("click", () => advance(1));
 new ResizeObserver(measure).observe(rail);
 measure();
 

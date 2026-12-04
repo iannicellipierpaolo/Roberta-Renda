@@ -1004,8 +1004,8 @@ dialog::backdrop {
     animation:rise .6s var(--ease) backwards;
   }
   .entered .oval path {
-    stroke-dasharray:100;
-    animation:draw .85s ease-out .12s backwards;
+    stroke-dasharray: 100 100;
+    animation: draw 1.65s cubic-bezier(.33, 0, .45, 1) .12s both;
   }
   dialog[open] {
     animation:rise .24s var(--ease);
@@ -1092,4 +1092,25 @@ dialog::backdrop {
   .timeline {
     grid-template-columns: 1fr;
   }
+}
+
+.ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circle .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.rail .card {
+  scroll-snap-stop: always;
 }
