@@ -191,6 +191,7 @@ const range = select("#range");
 function split(value) {
   range.value = value;
   compare.style.setProperty("--split", range.value + "%");
+  compare.dataset.endpoint = range.value === "100" ? "before" : range.value === "0" ? "after" : "";
   range.setAttribute("aria-valuetext", range.value + "% dell’immagine prima");
 }
 function point(event) {
@@ -211,7 +212,7 @@ compare.addEventListener("pointermove", event => {
 all("[data-split]").forEach(button => {
   button.addEventListener("click", () => split(button.dataset.split));
 });
-split(50);
+split(range.defaultValue);
 
 const categories = ["sopracciglia-pmu", "labbra-pmu", "laminazione-ciglia"];
 all("[data-category]").forEach((button, index, buttons) => {
@@ -223,7 +224,7 @@ all("[data-category]").forEach((button, index, buttons) => {
     select("#empty p").textContent = "Il confronto " + button.textContent.trim().toLowerCase() + " sarà disponibile con una coppia di immagini dedicata.";
     select("#case-name").textContent = service[0];
     select("#case-copy").textContent = service[1];
-    split(50);
+    split(range.defaultValue);
   });
 });
 

@@ -104,11 +104,12 @@ h1,h2,.timeline h3,em {
 }
 
 h1 {
-  font-size:clamp(3.4rem,6.8vw,8rem);
+  font-size:clamp(2rem,6.25vw,7.25rem);
 }
 
 h1 span {
   display:block;
+  white-space:nowrap;
 }
 
 h3 {
@@ -470,7 +471,7 @@ nav a:hover {
 
 .compare {
   position:relative;
-  --split:50%;
+  --split:100%;
   aspect-ratio:16/9;
   height:auto;
   overflow:hidden;
@@ -528,6 +529,14 @@ nav a:hover {
 .tag.right {
   left:auto;
   right:14px;
+}
+
+.compare[data-endpoint="before"] .divider b {
+  transform:translate(calc(-100% - 6px), -50%);
+}
+
+.compare[data-endpoint="after"] .divider b {
+  transform:translate(6px, -50%);
 }
 
 .compare input {
@@ -865,10 +874,7 @@ dialog::backdrop {
     object-position:50% 24%;
   }
   h1 {
-    font-size:clamp(3.1rem,11.4vw,4.75rem);
-  }
-  h1 span:last-child {
-    max-width:7ch;
+    font-size:clamp(1.6rem,9.7vw,3.8rem);
   }
   .actions {
     display:grid;
@@ -908,7 +914,7 @@ dialog::backdrop {
   }
   .compare {
     height:auto;
-    aspect-ratio:1/1.05;
+    aspect-ratio:4/3;
   }
   .compare-meta {
     flex-wrap:wrap;
